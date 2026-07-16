@@ -1,9 +1,10 @@
 import express from "express";
+import cors from "cors";
 import helmet from "helmet";
 import compression from "compression";
-import cors from "cors";
 
-import { env } from "./config/env";
+import errorHandler from "./common/middlewares/errorHandler";
+import notFound from "./common/middlewares/notFound";
 
 const app = express();
 
@@ -12,13 +13,14 @@ app.use(cors());
 app.use(helmet());
 app.use(compression());
 
-app.get("/api/v1/health", (_, res) => {
+app.get("/api/v1/health", (_req, res) => {
   res.json({
     success: true,
     message: "CampusOps API Running",
   });
 });
 
-app.listen(env.PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${env.PORT}`);
-});
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;
