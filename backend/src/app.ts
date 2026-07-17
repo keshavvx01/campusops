@@ -2,9 +2,9 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import compression from "compression";
-
-import errorHandler from "./common/middlewares/errorHandler";
+import routes from "./routes";
 import notFound from "./common/middlewares/notFound";
+import errorHandler from "./common/middlewares/errorHandler";
 
 const app = express();
 
@@ -19,6 +19,8 @@ app.get("/api/v1/health", (_req, res) => {
     message: "CampusOps API Running",
   });
 });
+
+app.use("/api/v1", routes);
 
 app.use(notFound);
 app.use(errorHandler);
