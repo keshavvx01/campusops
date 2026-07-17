@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import AppError from "../../common/errors/AppError";
+import { env } from "../../config/env";
 
 interface JwtPayload {
   id: string;
@@ -31,17 +32,18 @@ export function authenticate(
       throw new AppError("Invalid authorization format", 401);
     }
 
-    const token = authHeader.split(" ")[1];
+    const token = authHeader.substring(7);
 
     const decoded = jwt.verify(
       token,
-      process.env.JWT_SECRET as string
+      env.JWT_SECRET
     ) as JwtPayload;
 
     req.user = decoded;
 
     next();
-  } catch {
-    next(new AppError("Invalid or expired token", 401));
-  }
+  } catch (err) {
+  console.error("JWT ERROR:", err);
+  next(new AppError("Invalid or expired token", 401));
+}
 }

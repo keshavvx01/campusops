@@ -1,6 +1,6 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-
+import { env } from "../../config/env";
 import AppError from "../../common/errors/AppError";
 import { findUserByEmail } from "./auth.repository";
 
@@ -18,15 +18,15 @@ export async function login(email: string, password: string) {
   }
 
   const token = jwt.sign(
-    {
-      id: user.id,
-      role: user.role.name,
-    },
-    process.env.JWT_SECRET!,
-    {
-      expiresIn: "7d",
-    }
-  );
+  {
+    id: user.id,
+    role: user.role.name,
+  },
+  env.JWT_SECRET,
+  {
+    expiresIn: "7d",
+  }
+);
 
   const {
   password: _password,
