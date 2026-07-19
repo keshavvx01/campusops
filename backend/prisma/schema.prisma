@@ -76,10 +76,27 @@ model Course {
 
   departmentId String
   department   Department @relation(fields: [departmentId], references: [id])
-
+  subjects Subject[]
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
   @@index([departmentId])
 }
 
+model Subject {
+  id          String   @id @default(uuid())
+
+  name        String
+  code        String   @unique
+
+  credits     Int
+  semester    Int
+
+  courseId    String
+  course      Course @relation(fields: [courseId], references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([courseId])
+}
