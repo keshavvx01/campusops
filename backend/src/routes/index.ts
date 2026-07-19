@@ -1,7 +1,6 @@
 import { Router } from "express";
 import authRoutes from "../modules/auth/auth.routes";
-
-console.log("✅ Main router loaded");
+import userRoutes from "../modules/users/users.routes";
 
 const router = Router();
 
@@ -13,5 +12,6 @@ router.get("/test", (_req, res) => {
 });
 
 router.use("/auth", authRoutes);
+router.use("/users", userRoutes);
 
 export default router;
