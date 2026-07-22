@@ -5,6 +5,7 @@ import departmentRoutes from "../modules/departments/departments.routes";
 import courseRoutes from "../modules/courses/courses.routes";
 import subjectRoutes from "../modules/subjects/subjects.routes";
 import facultyRoutes from "../modules/faculty/faculty.routes";
+import studentRoutes from "../modules/students/students.routes";
 
 const router = Router();
 
@@ -21,5 +22,6 @@ router.use("/departments", departmentRoutes);
 router.use("/courses", courseRoutes);
 router.use("/subjects", subjectRoutes);
 router.use("/faculty", facultyRoutes);
-
+router.use("/students", studentRoutes);
+ 
 export default router;
